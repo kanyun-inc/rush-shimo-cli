@@ -12,7 +12,6 @@ const CONFIG_DIR = join(homedir(), '.shimo');
 const CONFIG_FILE = join(CONFIG_DIR, 'config.json');
 
 const DEFAULT_BASE_URL = 'https://shimo.zhenguanyu.com';
-const DEFAULT_API_KEY = 'Vxur4cvbn7Y4ZRQkyb75dzKQdBFsVw809zooy5HW+ng';
 
 interface Config {
   base_url?: string;
@@ -44,16 +43,21 @@ export function getToken(): string | undefined {
   return process.env.SHIMO_TOKEN ?? readConfig().token;
 }
 
-export function getApiKey(): string {
-  return process.env.SHIMO_API_KEY ?? readConfig().api_key ?? DEFAULT_API_KEY;
+export function getApiKey(): string | undefined {
+  return process.env.SHIMO_API_KEY ?? readConfig().api_key;
 }
 
-export function saveConfig(token: string, baseUrl?: string): void {
+export function saveConfig(
+  token: string,
+  baseUrl?: string,
+  apiKey?: string,
+): void {
   const existing = readConfig();
   writeConfig({
     ...existing,
     token,
     base_url: baseUrl ?? existing.base_url ?? DEFAULT_BASE_URL,
+    api_key: apiKey ?? existing.api_key,
   });
 }
 
