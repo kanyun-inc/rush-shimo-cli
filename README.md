@@ -135,7 +135,7 @@ rush-shimo-cli table <sheet-id> | wc -l
 
 ### 配置
 
-添加到 MCP 配置：
+添加到 MCP 配置（`SHIMO_TOKEN` 与 `SHIMO_API_KEY` 均必填，也可先用 `login` 写入 `~/.shimo/config.json`）：
 
 ```json
 {
@@ -144,7 +144,8 @@ rush-shimo-cli table <sheet-id> | wc -l
       "command": "npx",
       "args": ["-y", "rush-shimo-cli", "mcp"],
       "env": {
-        "SHIMO_TOKEN": "<your-token>"
+        "SHIMO_TOKEN": "<your-token>",
+        "SHIMO_API_KEY": "<your-api-key>"
       }
     }
   }
