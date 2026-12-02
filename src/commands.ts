@@ -19,6 +19,11 @@ import { extractFileId, extractFolderId } from './url.js';
 // Helpers
 // ---------------------------------------------------------------------------
 
+const API_KEY_MISSING =
+  'Error: No API key configured.\n' +
+  'Run `rush-shimo-cli login --token <token> --api-key <key>` or set SHIMO_API_KEY environment variable.\n' +
+  'API key 向石墨私有化部署的管理员获取。';
+
 function getClient(): ShimoClient {
   const token = getToken();
   if (!token) {
@@ -28,7 +33,12 @@ function getClient(): ShimoClient {
     );
     process.exit(1);
   }
-  return new ShimoClient(getBaseUrl(), token, getApiKey());
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    console.error(API_KEY_MISSING);
+    process.exit(1);
+  }
+  return new ShimoClient(getBaseUrl(), token, apiKey);
 }
 
 function resolveId(input: string): string {
@@ -64,6 +74,7 @@ export function registerCommands(program: Command): void {
     .description('Configure Shimo credentials')
     .option('-t, --token <token>', 'Shimo API token')
     .option('-u, --url <url>', 'Shimo server URL')
+    .option('-k, --api-key <key>', 'Shimo API key (x-shimo-api-key)')
     .action(async (opts) => {
       const token = opts.token;
       if (!token) {
@@ -75,14 +86,15 @@ export function registerCommands(program: Command): void {
         );
         process.exit(1);
       }
-      const client = new ShimoClient(
-        opts.url ?? getBaseUrl(),
-        token,
-        getApiKey(),
-      );
+      const apiKey = opts.apiKey ?? getApiKey();
+      if (!apiKey) {
+        console.error(API_KEY_MISSING);
+        process.exit(1);
+      }
+      const client = new ShimoClient(opts.url ?? getBaseUrl(), token, apiKey);
       try {
         const user = await client.me();
-        saveConfig(token, opts.url);
+        saveConfig(token, opts.url, opts.apiKey);
         console.log(`Logged in as ${user.name} (${user.email})`);
         console.log(`Config saved to ${getConfigPath()}`);
       } catch (err) {

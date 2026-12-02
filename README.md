@@ -14,7 +14,7 @@
 
 ```bash
 # 登录
-npx rush-shimo-cli login --token <your-token>
+npx rush-shimo-cli login --token <your-token> --api-key <your-api-key>
 
 # 浏览文件
 npx rush-shimo-cli recent
@@ -55,17 +55,18 @@ npm install -g rush-shimo-cli          # 或全局安装
 
 ```bash
 # 方式 1: login 命令（保存到 ~/.shimo/config.json）
-rush-shimo-cli login --token <your-token>
+rush-shimo-cli login --token <your-token> --api-key <your-api-key>
 
 # 方式 2: 环境变量
 export SHIMO_TOKEN=<your-token>
+export SHIMO_API_KEY=<your-api-key>
 ```
 
 ## 命令
 
 | 命令 | 说明 |
 |------|------|
-| `login --token <t>` | 配置认证信息 |
+| `login --token <t> --api-key <k>` | 配置认证信息 |
 | `whoami` | 查看当前用户 |
 | `ls [folder]` | 列出文件夹内容 |
 | `recent` | 最近访问的文件 |
@@ -198,7 +199,7 @@ rush-shimo-cli 封装了石墨 REST API：
 |------|------|--------|
 | `SHIMO_TOKEN` | API token | — |
 | `SHIMO_BASE_URL` | 服务地址 | `https://shimo.zhenguanyu.com` |
-| `SHIMO_API_KEY` | API key | 内置默认值 |
+| `SHIMO_API_KEY` | API key（`x-shimo-api-key`，向管理员获取，必填） | — |
 
 ## License
 

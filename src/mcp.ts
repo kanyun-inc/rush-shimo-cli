@@ -21,7 +21,13 @@ function getClient(): ShimoClient {
       'SHIMO_TOKEN not set. Run `rush-shimo-cli login --token <token>` or set the env var.',
     );
   }
-  return new ShimoClient(getBaseUrl(), token, getApiKey());
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    throw new Error(
+      'SHIMO_API_KEY not set. Run `rush-shimo-cli login --token <token> --api-key <key>` or set the env var.',
+    );
+  }
+  return new ShimoClient(getBaseUrl(), token, apiKey);
 }
 
 function ok(text: string) {
